@@ -831,6 +831,42 @@ html {
 }
 
 /* ===========================
+   CONTACT: native-block contact list
+   (patterns/page-contact.php)
+   =========================== */
+
+.siege-contact-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--wp--preset--color--line-2);
+	background: var(--wp--preset--color--card);
+}
+
+.siege-contact-list li {
+	padding: 22px 24px;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.siege-contact-list li:last-child {
+	border-bottom: 0;
+}
+
+.siege-contact-list a {
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
+}
+
+.siege-contact-label {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 11px;
+	font-weight: 400;
+	letter-spacing: 1.5px;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--mono);
+}
+
+/* ===========================
    CASE STUDY: LENS GRID (image comparison)
    =========================== */
 
