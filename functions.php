@@ -13,19 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Theme setup.
  */
 function siege_theme_setup() {
-	// Add support for block styles.
 	add_theme_support( 'wp-block-styles' );
-
-	// Add support for post thumbnails (featured images).
 	add_theme_support( 'post-thumbnails' );
-
-	// Add support for responsive embeds.
 	add_theme_support( 'responsive-embeds' );
-
-	// Add support for editor styles.
 	add_theme_support( 'editor-styles' );
-
-	// Add support for HTML5 markup.
 	add_theme_support( 'html5', array(
 		'search-form',
 		'comment-form',
@@ -35,11 +26,7 @@ function siege_theme_setup() {
 		'style',
 		'script',
 	) );
-
-	// Add support for automatic feed links (blog RSS).
 	add_theme_support( 'automatic-feed-links' );
-
-	// Add support for custom logo.
 	add_theme_support( 'custom-logo', array(
 		'height'      => 80,
 		'width'       => 300,
@@ -47,7 +34,6 @@ function siege_theme_setup() {
 		'flex-width'  => true,
 	) );
 
-	// Register navigation menus.
 	register_nav_menus( array(
 		'primary' => __( 'Primary Navigation', 'siege-theme' ),
 		'footer'  => __( 'Footer Navigation', 'siege-theme' ),
@@ -56,7 +42,10 @@ function siege_theme_setup() {
 add_action( 'after_setup_theme', 'siege_theme_setup' );
 
 /**
- * Enqueue additional styles beyond theme.json.
+ * Enqueue theme styles.
+ *
+ * Fonts (Archivo, Newsreader, Spline Sans Mono) are self-hosted and declared
+ * in theme.json, so no external font request is made.
  */
 function siege_theme_enqueue_styles() {
 	wp_enqueue_style(
@@ -90,3 +79,35 @@ function siege_theme_register_pattern_categories() {
 	) );
 }
 add_action( 'init', 'siege_theme_register_pattern_categories' );
+
+/**
+ * Allow SVG uploads.
+ *
+ * SVGs are used for logo, illustrations, and data visualizations.
+ * WordPress blocks SVG by default; this adds it to allowed MIME types.
+ */
+function siege_theme_allow_svg( $mimes ) {
+	// SVGs can carry scripts; only users trusted with unfiltered HTML may upload them.
+	if ( ! current_user_can( 'unfiltered_html' ) ) {
+		return $mimes;
+	}
+	$mimes['svg']  = 'image/svg+xml';
+	$mimes['svgz'] = 'image/svg+xml';
+	return $mimes;
+}
+add_filter( 'upload_mimes', 'siege_theme_allow_svg' );
+
+/**
+ * Fix SVG display in media library.
+ */
+function siege_theme_fix_svg_display( $response, $attachment, $meta ) {
+	if ( $response['mime'] === 'image/svg+xml' ) {
+		$response['sizes'] = array(
+			'full' => array(
+				'url' => $response['url'],
+			),
+		);
+	}
+	return $response;
+}
+add_filter( 'wp_prepare_attachment_for_js', 'siege_theme_fix_svg_display', 10, 3 );
