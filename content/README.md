@@ -19,9 +19,16 @@ holds in the database today.
 
 Order on the live site, ideally on a staging copy first:
 
-1. Load each content file into its page (table below).
-2. Activate the updated theme in the same maintenance window.
-3. Check every page on desktop and mobile.
+1. **Compare before loading.** For each page, read its current raw content and
+   its live front end, and confirm the content file here keeps every visible
+   string. The files were checked against the saved live front end of
+   2026-12-08 (see "Parity check" below). Pages can change after that date, and
+   the live Home page holds content the repo templates never had (the third
+   case study), so never load a content file on trust.
+2. Back up each page's current content (WordPress also keeps revisions).
+3. Load each content file into its page (table below).
+4. Activate the updated theme in the same maintenance window.
+5. Check every page on desktop and mobile.
 
 Roll back by restoring the previous theme version and each page's earlier
 revision (WordPress keeps page revisions).
@@ -40,6 +47,19 @@ before use.
 | `page-boundary-estimation.html` | Boundary estimation | 166 | `page-boundary-estimation` |
 | `page-georgia-runoffs.html` | Georgia runoffs | 167 | `page-georgia-runoffs` |
 | `page-polling-ethnography.html` | Polling as ethnography | 168 | `page-polling-ethnography` |
+
+## Parity check (visible text only)
+
+Each content file's visible text was compared word for word with the `<main>`
+region of the saved public front end of the live page (export of 2026-12-08).
+Result: all seven pages match. Home matches after the "Polling as Ethnography"
+case study was added; the first version of this branch omitted it and would have
+removed it from the live page. Two pages showed spacing-only differences from the
+text extractor (Boundary estimation step numbers, Georgia runoffs "Before After"),
+not differences in the copy.
+
+This checks visible words only. It does not check links, image files, alt text,
+colors or layout. Do a visual comparison on staging.
 
 ## Regenerating
 
