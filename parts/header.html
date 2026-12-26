@@ -1,14 +1,12 @@
 <!-- wp:group {"className":"site-header","style":{"spacing":{"padding":{"top":"22px","bottom":"22px","left":"48px","right":"48px"}}},"layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"}} -->
 <div class="wp-block-group site-header" style="padding-top:22px;padding-right:48px;padding-bottom:22px;padding-left:48px">
 
-	<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
-	<div class="wp-block-group">
-		<!-- wp:html -->
-		<a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
-			<span class="siege-logo-mark"></span>
-			<span class="siege-wordmark">SIEGE<span>&nbsp;ANALYTICS</span></span>
-		</a>
-		<!-- /wp:html -->
+	<!-- wp:group {"className":"site-brand","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+	<div class="wp-block-group site-brand">
+		<!-- wp:group {"className":"siege-logo-mark","layout":{"type":"constrained"}} -->
+		<div class="wp-block-group siege-logo-mark" aria-hidden="true"></div>
+		<!-- /wp:group -->
+		<!-- wp:site-title {"level":0,"className":"siege-wordmark"} /-->
 	</div>
 	<!-- /wp:group -->
 
