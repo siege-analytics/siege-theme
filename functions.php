@@ -81,6 +81,28 @@ function siege_theme_register_pattern_categories() {
 add_action( 'init', 'siege_theme_register_pattern_categories' );
 
 /**
+ * Register a block-binding source for the current year.
+ *
+ * Used by the footer copyright so the year is always current and no literal
+ * year is baked into the template markup. Requires WordPress 6.5+.
+ */
+function siege_theme_register_bindings() {
+	if ( ! function_exists( 'register_block_bindings_source' ) ) {
+		return;
+	}
+	register_block_bindings_source(
+		'siege/current-year',
+		array(
+			'label'              => __( 'Current Year (copyright)', 'siege-theme' ),
+			'get_value_callback' => function () {
+				return '© ' . wp_date( 'Y' );
+			},
+		)
+	);
+}
+add_action( 'init', 'siege_theme_register_bindings' );
+
+/**
  * Allow SVG uploads.
  *
  * SVGs are used for logo, illustrations, and data visualizations.
