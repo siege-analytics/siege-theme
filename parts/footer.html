@@ -1,14 +1,15 @@
 <!-- wp:group {"className":"site-footer","style":{"spacing":{"padding":{"top":"40px","bottom":"40px","left":"48px","right":"48px"}}},"backgroundColor":"footer","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"}} -->
 <div class="wp-block-group site-footer has-footer-background-color has-background" style="padding-top:40px;padding-right:48px;padding-bottom:40px;padding-left:48px">
 
-	<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
-	<div class="wp-block-group">
-		<!-- wp:html -->
-		<a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
-			<span class="siege-logo-mark" style="width:14px;height:14px;"></span>
-			<span style="font-family:var(--wp--preset--font-family--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#8a8474;">SIEGE ANALYTICS &copy; 2026</span>
-		</a>
-		<!-- /wp:html -->
+	<!-- wp:group {"className":"site-brand-footer","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center","blockGap":"10px"}} -->
+	<div class="wp-block-group site-brand-footer">
+		<!-- wp:group {"className":"siege-logo-mark siege-logo-mark--sm","layout":{"type":"constrained"}} -->
+		<div class="wp-block-group siege-logo-mark siege-logo-mark--sm" aria-hidden="true"></div>
+		<!-- /wp:group -->
+		<!-- wp:site-title {"level":0,"className":"siege-footer-wordmark","style":{"typography":{"fontFamily":"var(--wp--preset--font-family--mono)","fontSize":"12px","letterSpacing":"1.5px","textTransform":"uppercase"}},"textColor":"mono-dim"} /-->
+		<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"siege/current-year"}}},"className":"siege-copy","style":{"typography":{"fontFamily":"var(--wp--preset--font-family--mono)","fontSize":"12px","letterSpacing":"1.5px"}},"textColor":"mono-dim"} -->
+		<p class="siege-copy has-mono-dim-color has-text-color" style="font-family:var(--wp--preset--font-family--mono);font-size:12px;letter-spacing:1.5px">© 2026</p>
+		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
 
